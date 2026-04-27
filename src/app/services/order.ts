@@ -41,4 +41,8 @@ export class OrderService {
   createOrder(order: any): Observable<Order> {
   return this.http.post<Order>(this.apiUrl, order);
 }
+
+validateOrder(id: number): Observable<Order> {
+  return this.http.put<Order>(`${this.apiUrl}/${id}/validate`, {});
+}
 }

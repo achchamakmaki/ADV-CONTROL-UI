@@ -43,7 +43,7 @@
       <div class="card shadow-sm border-0">
         <div class="card-body">
           <h6>Montant total</h6>
-          <h2>{{ totalAmount | number:'1.2-2' }} DH</h2>
+          <h2 class="text-nowrap">{{ totalAmount | number:'1.2-2' }} DH</h2>
         </div>
       </div>
     </div>
@@ -64,26 +64,41 @@
             <th>Transport</th>
             <th>Status</th>
             <th>Montant</th>
+            <th>Action</th>
           </tr>
         </thead>
 
-        <tbody>
+<tbody>
   @for (order of orders; track order.id) {
     <tr>
       <td>{{ order.reference }}</td>
       <td>{{ order.clientName }}</td>
       <td>{{ order.city }}</td>
       <td>{{ order.transportMode }}</td>
+
       <td>
-  @if (order.status === 'EN_VERIFICATION') {
-    <span class="badge bg-warning text-dark">En vérification</span>
-  } @else if (order.status === 'PRETE_SAGE') {
-    <span class="badge bg-success">Prête Sage</span>
-  } @else {
-    <span class="badge bg-secondary">{{ order.status }}</span>
-  }
-</td>
+        @if (order.status === 'EN_VERIFICATION') {
+          <span class="badge bg-warning text-dark">En vérification</span>
+        } @else if (order.status === 'PRETE_SAGE') {
+          <span class="badge bg-success">Prête Sage</span>
+        } @else {
+          <span class="badge bg-secondary">{{ order.status }}</span>
+        }
+      </td>
+
       <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
+
+      <td class="text-center">
+        @if (order.status === 'EN_VERIFICATION') {
+          <button class="btn btn-success btn-sm px-3"
+                  (click)="validateOrder(order.id)">
+            Valider
+          </button>
+        } @else {
+          <span class="text-success fw-bold">Validée</span>
+        }
+      </td>
+
     </tr>
   }
 </tbody>
