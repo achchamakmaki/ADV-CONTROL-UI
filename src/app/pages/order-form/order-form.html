@@ -6,14 +6,59 @@
   <div class="card p-4 shadow-sm">
 
     <div class="mb-3">
-      <label>Client</label>
-      <input class="form-control" [(ngModel)]="order.clientName">
+  <label>Client</label>
+  <select class="form-control"
+          [(ngModel)]="selectedClientId"
+          (change)="onClientChange()">
+    <option [ngValue]="null">Choisir un client</option>
+    @for (client of clients; track client.id) {
+      <option [ngValue]="client.id">
+        {{ client.raisonSociale }} - {{ client.city }}
+      </option>
+    }
+  </select>
+</div>
+
+@if (selectedClient) {
+  <div class="alert alert-light border mt-3">
+    <h6 class="mb-3">Informations client</h6>
+
+    <div class="row">
+      <div class="col-md-4">
+        <strong>ICE :</strong> {{ selectedClient.ice }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>RC :</strong> {{ selectedClient.rc }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>IF :</strong> {{ selectedClient.ifNumber }}
+      </div>
+
+      <div class="col-md-4 mt-2">
+        <strong>CNSS :</strong> {{ selectedClient.cnss }}
+      </div>
+
+      <div class="col-md-4 mt-2">
+        <strong>Email :</strong> {{ selectedClient.email }}
+      </div>
+
+      <div class="col-md-4 mt-2">
+        <strong>Téléphone :</strong> {{ selectedClient.phone }}
+      </div>
+
+      <div class="col-md-12 mt-2">
+        <strong>Adresse :</strong> {{ selectedClient.address }}
+      </div>
     </div>
+  </div>
+}
 
     <div class="mb-3">
-      <label>Ville</label>
-      <input class="form-control" [(ngModel)]="order.city">
-    </div>
+  <label>Ville</label>
+  <input class="form-control" [(ngModel)]="order.city" readonly>
+</div>
 
     <div class="mb-3">
       <label>Transport</label>
@@ -31,9 +76,24 @@
     </div>
 
     <div class="mb-3">
+  <label>Produit</label>
+  <select class="form-control"
+          [(ngModel)]="selectedProductCode"
+          (change)="onProductChange()">
+    <option value="">Choisir un produit</option>
+    @for (product of products; track product.id) {
+      <option [value]="product.code">
+        {{ product.code }} - {{ product.name }} - {{ product.price }} DH
+      </option>
+    }
+  </select>
+</div>
+
+    <div class="mb-3">
       <label>Prix unitaire</label>
       <input type="number" class="form-control"
-             [(ngModel)]="order.items[0].unitPrice">
+       [(ngModel)]="order.items[0].unitPrice"
+       readonly>
     </div>
 
     <button class="btn btn-primary" (click)="saveOrder()">

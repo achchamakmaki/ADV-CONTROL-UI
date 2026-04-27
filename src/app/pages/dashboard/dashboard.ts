@@ -1,3 +1,4 @@
+import * as XLSX from 'xlsx';
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { OrderService, Order } from '../../services/order';
@@ -73,6 +74,41 @@ export class Dashboard {
       (this.controlFilter === 'OK' && !isHighAmount);
 
     return matchSearch && matchStatus && matchControl;
+  });
+}
+
+exportExcel(): void {
+  const data = this.filteredOrders.map(order => ({
+    Reference: order.reference,
+    Client: order.clientName,
+    Ville: order.city,
+    Transport: order.transportMode,
+    Status: order.status,
+    Controle: order.totalAmount >= 100000 ? 'Montant élevé' : 'OK',
+    Montant: order.totalAmount,
+    ValideePar: order.validatedBy || '-',
+    DateValidation: order.validatedAt || '-'
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(data);
+  const workbook = XLSX.utils.book_new();
+
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Commandes');
+
+  XLSX.writeFile(workbook, 'rapport-commandes-adv.xlsx');
+}
+
+downloadPdf(order: Order): void {
+  this.orderService.downloadDeliveryNote(order.id).subscribe({
+    next: (blob) => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `BL_${order.reference}.pdf`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    },
+    error: (err) => console.error(err)
   });
 }
 }

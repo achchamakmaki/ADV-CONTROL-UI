@@ -47,4 +47,10 @@ export class OrderService {
 validateOrder(id: number): Observable<Order> {
   return this.http.put<Order>(`${this.apiUrl}/${id}/validate`, {});
 }
+
+downloadDeliveryNote(id: number): Observable<Blob> {
+  return this.http.get(`${this.apiUrl}/${id}/delivery-note`, {
+    responseType: 'blob'
+  });
+}
 }
