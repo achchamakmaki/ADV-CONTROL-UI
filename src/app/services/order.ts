@@ -23,6 +23,8 @@ export interface Order {
   createdBy: string;
   createdAt: string;
   items: OrderItem[];
+  validatedBy: string;
+  validatedAt: string;
 }
 
 @Injectable({

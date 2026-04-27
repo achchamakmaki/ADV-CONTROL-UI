@@ -2,14 +2,14 @@
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h2>Dashboard ADV Control</h2>
-        <p class="text-muted mb-0">Suivi des commandes avant intégration Sage X3</p>
+      <h2>Dashboard ADV Control</h2>
+      <p class="text-muted mb-0">Suivi des commandes avant intégration Sage X3</p>
     </div>
 
-        <a href="/new-order" class="btn btn-primary">
-            + Nouvelle commande
-        </a>
-    </div>
+    <a href="/new-order" class="btn btn-primary">
+      + Nouvelle commande
+    </a>
+  </div>
 
   <div class="row g-3 mb-4">
     <div class="col-md-3">
@@ -49,6 +49,42 @@
     </div>
   </div>
 
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Recherche</label>
+          <input class="form-control"
+                 placeholder="Référence, client, ville..."
+                 [(ngModel)]="searchText"
+                 (input)="applyFilters()">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Statut</label>
+          <select class="form-control"
+                  [(ngModel)]="statusFilter"
+                  (change)="applyFilters()">
+            <option value="">Tous</option>
+            <option value="EN_VERIFICATION">En vérification</option>
+            <option value="PRETE_SAGE">Prête Sage</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Contrôle</label>
+          <select class="form-control"
+                  [(ngModel)]="controlFilter"
+                  (change)="applyFilters()">
+            <option value="">Tous</option>
+            <option value="OK">OK</option>
+            <option value="HIGH_AMOUNT">Montant élevé</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="card shadow-sm border-0">
     <div class="card-header bg-white">
       <strong>Dernières commandes</strong>
@@ -63,45 +99,58 @@
             <th>Ville</th>
             <th>Transport</th>
             <th>Status</th>
+            <th>Contrôle</th>
             <th>Montant</th>
             <th>Action</th>
+            <th>Validée par</th>
+            <th>Date validation</th>
           </tr>
         </thead>
 
-<tbody>
-  @for (order of orders; track order.id) {
-    <tr>
-      <td>{{ order.reference }}</td>
-      <td>{{ order.clientName }}</td>
-      <td>{{ order.city }}</td>
-      <td>{{ order.transportMode }}</td>
+        <tbody>
+          @for (order of filteredOrders; track order.id) {
+            <tr>
+              <td>{{ order.reference }}</td>
+              <td>{{ order.clientName }}</td>
+              <td>{{ order.city }}</td>
+              <td>{{ order.transportMode }}</td>
 
-      <td>
-        @if (order.status === 'EN_VERIFICATION') {
-          <span class="badge bg-warning text-dark">En vérification</span>
-        } @else if (order.status === 'PRETE_SAGE') {
-          <span class="badge bg-success">Prête Sage</span>
-        } @else {
-          <span class="badge bg-secondary">{{ order.status }}</span>
-        }
-      </td>
+              <td>
+                @if (order.status === 'EN_VERIFICATION') {
+                  <span class="badge bg-warning text-dark">En vérification</span>
+                } @else if (order.status === 'PRETE_SAGE') {
+                  <span class="badge bg-success">Prête Sage</span>
+                } @else {
+                  <span class="badge bg-secondary">{{ order.status }}</span>
+                }
+              </td>
 
-      <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
+              <td>
+                @if (order.totalAmount >= 100000) {
+                  <span class="badge bg-danger">Montant élevé</span>
+                } @else {
+                  <span class="badge bg-success">OK</span>
+                }
+              </td>
 
-      <td class="text-center">
-        @if (order.status === 'EN_VERIFICATION') {
-          <button class="btn btn-success btn-sm px-3"
-                  (click)="validateOrder(order.id)">
-            Valider
-          </button>
-        } @else {
-          <span class="text-success fw-bold">Validée</span>
-        }
-      </td>
+              <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
 
-    </tr>
-  }
-</tbody>
+              <td class="text-center">
+                @if (order.status === 'EN_VERIFICATION') {
+                  <button class="btn btn-success btn-sm px-3"
+                          (click)="validateOrder(order.id)">
+                    Valider
+                  </button>
+                } @else {
+                  <span class="text-success fw-bold">Validée</span>
+                }
+              </td>
+
+              <td>{{ order.validatedBy || '-' }}</td>
+              <td>{{ order.validatedAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
       </table>
     </div>
   </div>
