@@ -1,9 +1,15 @@
 <div class="container mt-4">
 
-  <div class="mb-4">
-    <h2>Dashboard ADV Control</h2>
-    <p class="text-muted">Suivi des commandes avant intégration Sage X3</p>
-  </div>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Dashboard ADV Control</h2>
+        <p class="text-muted mb-0">Suivi des commandes avant intégration Sage X3</p>
+    </div>
+
+        <a href="/new-order" class="btn btn-primary">
+            + Nouvelle commande
+        </a>
+    </div>
 
   <div class="row g-3 mb-4">
     <div class="col-md-3">
@@ -68,7 +74,15 @@
       <td>{{ order.clientName }}</td>
       <td>{{ order.city }}</td>
       <td>{{ order.transportMode }}</td>
-      <td>{{ order.status }}</td>
+      <td>
+  @if (order.status === 'EN_VERIFICATION') {
+    <span class="badge bg-warning text-dark">En vérification</span>
+  } @else if (order.status === 'PRETE_SAGE') {
+    <span class="badge bg-success">Prête Sage</span>
+  } @else {
+    <span class="badge bg-secondary">{{ order.status }}</span>
+  }
+</td>
       <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
     </tr>
   }

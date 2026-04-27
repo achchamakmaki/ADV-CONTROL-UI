@@ -1,1 +1,44 @@
-<p>order-form works!</p>
+<div class="container mt-5">
+
+  <h2>Nouvelle Commande</h2>
+  <p class="text-muted">Création d’un bon de commande</p>
+
+  <div class="card p-4 shadow-sm">
+
+    <div class="mb-3">
+      <label>Client</label>
+      <input class="form-control" [(ngModel)]="order.clientName">
+    </div>
+
+    <div class="mb-3">
+      <label>Ville</label>
+      <input class="form-control" [(ngModel)]="order.city">
+    </div>
+
+    <div class="mb-3">
+      <label>Transport</label>
+      <select class="form-control" [(ngModel)]="order.transportMode">
+        <option value="M1">M1 - Camion solo</option>
+        <option value="M4">M4 - Remorque sans grue</option>
+        <option value="M5">M5 - Remorque avec grue</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Quantité</label>
+      <input type="number" class="form-control"
+             [(ngModel)]="order.items[0].quantity">
+    </div>
+
+    <div class="mb-3">
+      <label>Prix unitaire</label>
+      <input type="number" class="form-control"
+             [(ngModel)]="order.items[0].unitPrice">
+    </div>
+
+    <button class="btn btn-primary" (click)="saveOrder()">
+      Enregistrer
+    </button>
+
+  </div>
+</div>
