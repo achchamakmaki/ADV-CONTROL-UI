@@ -9,6 +9,10 @@
     <a href="/new-order" class="btn btn-primary">
       + Nouvelle commande
     </a>
+
+    <button class="btn btn-outline-danger ms-2" (click)="authService.logout()">
+      Déconnexion
+    </button>
   </div>
 
   <div class="row g-3 mb-4">
@@ -136,11 +140,13 @@
               <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
 
               <td class="text-center">
-                @if (order.status === 'EN_VERIFICATION') {
+                @if (order.status === 'EN_VERIFICATION' && authService.isManager()) {
                   <button class="btn btn-success btn-sm px-3"
                           (click)="validateOrder(order.id)">
                     Valider
                   </button>
+                } @else if (order.status === 'EN_VERIFICATION') {
+                  <span class="text-muted">En attente manager</span>
                 } @else {
                   <span class="text-success fw-bold">Validée</span>
                 }

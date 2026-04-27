@@ -1,0 +1,30 @@
+<div class="container mt-5" style="max-width: 420px;">
+
+  <div class="card shadow border-0 p-4">
+
+    <h2 class="mb-3 text-center">ADV Control</h2>
+    <p class="text-muted text-center">Connexion utilisateur</p>
+
+    <div class="mb-3">
+      <label>Nom utilisateur</label>
+      <input class="form-control"
+             [(ngModel)]="username"
+             placeholder="Mohammed">
+    </div>
+
+    <div class="mb-3">
+      <label>Rôle</label>
+      <select class="form-control" [(ngModel)]="role">
+        <option value="ADV">ADV</option>
+        <option value="MANAGER">Manager</option>
+        <option value="DG">DG</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary w-100" (click)="login()">
+      Se connecter
+    </button>
+
+  </div>
+
+</div>
