@@ -13,12 +13,20 @@ import { AuthService } from '../../services/auth';
 export class Login {
 
   username = '';
-  role = 'ADV';
+  password = '';
+  errorMessage = '';
 
   constructor(private authService: AuthService) {}
 
   login(): void {
-    this.authService.login(this.username, this.role);
-    location.href = '/';
+    this.authService.login(this.username, this.password).subscribe({
+      next: (response) => {
+        this.authService.saveSession(response);
+        location.href = '/';
+      },
+      error: () => {
+        this.errorMessage = 'Identifiants invalides';
+      }
+    });
   }
 }
