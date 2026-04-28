@@ -29,3 +29,11 @@
   padding: 8px 12px;
   border-radius: 20px;
 }
+
+.chart-card {
+  height: 360px;
+}
+
+.chart-card canvas {
+  max-height: 290px;
+}

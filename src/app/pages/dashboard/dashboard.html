@@ -6,23 +6,12 @@
       <p class="text-muted mb-0">Suivi des commandes avant intégration Sage X3</p>
     </div>
 
-    <a href="/new-order" class="btn btn-primary">
-      + Nouvelle commande
-    </a>
-
-    <button class="btn btn-outline-success ms-2" (click)="exportExcel()">
-  Export Excel
-    </button>
-
-    <a href="/clients" class="btn btn-outline-primary ms-2">
-  Clients
-    </a>
-
-    <button class="btn btn-outline-danger ms-2" (click)="authService.logout()">
-      Déconnexion
-    </button>
-
-
+    <div>
+      <a href="/new-order" class="btn btn-primary">+ Nouvelle commande</a>
+      <button class="btn btn-outline-success ms-2" (click)="exportExcel()">Export Excel</button>
+      <a href="/clients" class="btn btn-outline-primary ms-2">Clients</a>
+      <button class="btn btn-outline-danger ms-2" (click)="authService.logout()">Déconnexion</button>
+    </div>
   </div>
 
   <div class="row g-3 mb-4">
@@ -60,6 +49,30 @@
           <h2 class="text-nowrap">{{ totalAmount | number:'1.2-2' }} DH</h2>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 p-3 chart-card">
+  <h6>Commandes par ville</h6>
+  <canvas baseChart
+          [data]="cityChartData"
+          [options]="cityChartOptions"
+          [type]="'bar'">
+  </canvas>
+</div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm border-0 p-3 chart-card">
+  <h6>Répartition par statut</h6>
+  <canvas baseChart
+          [data]="statusChartData"
+          [options]="statusChartOptions"
+          [type]="'doughnut'">
+  </canvas>
+</div>
     </div>
   </div>
 
@@ -150,12 +163,6 @@
               <td>{{ order.totalAmount | number:'1.2-2' }} DH</td>
 
               <td class="text-center">
-                @if (order.status === 'PRETE_SAGE') {
-  <button class="btn btn-sm btn-outline-danger ms-2"
-          (click)="downloadPdf(order)">
-    PDF
-  </button>
-}
                 @if (order.status === 'EN_VERIFICATION' && authService.isManager()) {
                   <button class="btn btn-success btn-sm px-3"
                           (click)="validateOrder(order.id)">
@@ -165,6 +172,11 @@
                   <span class="text-muted">En attente manager</span>
                 } @else {
                   <span class="text-success fw-bold">Validée</span>
+
+                  <button class="btn btn-sm btn-outline-danger ms-2"
+                          (click)="downloadPdf(order)">
+                    PDF
+                  </button>
                 }
               </td>
 
@@ -173,6 +185,7 @@
             </tr>
           }
         </tbody>
+
       </table>
     </div>
   </div>

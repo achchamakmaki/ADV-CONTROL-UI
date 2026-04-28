@@ -4,11 +4,14 @@ import { CommonModule } from '@angular/common';
 import { OrderService, Order } from '../../services/order';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
+import { BaseChartDirective } from 'ng2-charts';
+import { ChartConfiguration, Chart, registerables } from 'chart.js';
 
+Chart.register(...registerables);
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BaseChartDirective],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -23,6 +26,45 @@ export class Dashboard {
   searchText = '';
   statusFilter = '';
   controlFilter = '';
+  cityChartData: ChartConfiguration<'bar'>['data'] = {
+  labels: [],
+  datasets: [{ data: [], label: 'Commandes par ville' }]
+};
+
+statusChartData: ChartConfiguration<'doughnut'>['data'] = {
+  labels: [],
+  datasets: [{ data: [] }]
+};
+
+cityChartOptions: ChartConfiguration<'bar'>['options'] = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: true,
+      position: 'top'
+    }
+  },
+  scales: {
+    y: {
+      beginAtZero: true,
+      ticks: {
+        stepSize: 1,
+        precision: 0
+      }
+    }
+  }
+};
+
+statusChartOptions: ChartConfiguration<'doughnut'>['options'] = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      position: 'top'
+    }
+  }
+};
 
   constructor(
     private orderService: OrderService,
@@ -41,6 +83,7 @@ export class Dashboard {
         this.enVerification = data.filter(o => o.status === 'EN_VERIFICATION').length;
         this.preteSage = data.filter(o => o.status === 'PRETE_SAGE').length;
         this.totalAmount = data.reduce((sum, o) => sum + Number(o.totalAmount), 0);
+        this.buildCharts();
         this.cdr.detectChanges();
       },
       error: (err) => console.error(err)
@@ -75,6 +118,35 @@ export class Dashboard {
 
     return matchSearch && matchStatus && matchControl;
   });
+}
+
+buildCharts(): void {
+  const cityMap = new Map<string, number>();
+  const statusMap = new Map<string, number>();
+
+  this.orders.forEach(order => {
+    cityMap.set(order.city, (cityMap.get(order.city) || 0) + 1);
+    statusMap.set(order.status, (statusMap.get(order.status) || 0) + 1);
+  });
+
+  this.cityChartData = {
+    labels: Array.from(cityMap.keys()),
+    datasets: [
+      {
+        data: Array.from(cityMap.values()),
+        label: 'Commandes par ville'
+      }
+    ]
+  };
+
+  this.statusChartData = {
+    labels: Array.from(statusMap.keys()),
+    datasets: [
+      {
+        data: Array.from(statusMap.values())
+      }
+    ]
+  };
 }
 
 exportExcel(): void {
